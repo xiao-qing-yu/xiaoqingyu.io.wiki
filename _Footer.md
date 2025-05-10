@@ -1,12 +1,12 @@
 - **文件夹结构**
   - **1产品需求文档**
-    - [产品需求文档模板](https://github.com/Steven147/xiaoqingyu/wiki/产品需求文档模板)
+    - [产品需求文档模板](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/产品需求文档模板)
   - **2其他产品文档**
-    - [早起鱼](https://github.com/Steven147/xiaoqingyu/wiki/早起鱼)
+    - [早起鱼](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/早起鱼)
   - **3技术方案文档**
-    - [微信接入技术文档](https://github.com/Steven147/xiaoqingyu/wiki/微信接入技术文档)
+    - [微信接入技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/微信接入技术文档)
   - **4技术迭代记录**
-    - [协作指南](https://github.com/Steven147/xiaoqingyu/wiki/协作指南)
-    - [持续集成配置](https://github.com/Steven147/xiaoqingyu/wiki/持续集成配置)
-    - [环境配置](https://github.com/Steven147/xiaoqingyu/wiki/环境配置)
-    - [签名指南](https://github.com/Steven147/xiaoqingyu/wiki/签名指南)
+    - [协作指南](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/协作指南)
+    - [持续集成配置](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/持续集成配置)
+    - [环境配置](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/环境配置)
+    - [签名指南](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/签名指南)
