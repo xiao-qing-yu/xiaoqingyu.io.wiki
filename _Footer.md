@@ -5,6 +5,7 @@
     - [早起鱼](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/早起鱼)
   - **3技术方案文档**
     - [微信接入技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/微信接入技术文档)
+    - [数据库迭代记录](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据库迭代记录)
   - **4技术迭代记录**
     - [协作指南](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/协作指南)
     - [持续集成配置](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/持续集成配置)
