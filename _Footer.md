@@ -2,7 +2,7 @@
   - **1产品需求文档**
     - [产品需求文档模板](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/产品需求文档模板)
   - **2其他产品文档**
-    - [早起鱼](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/早起鱼)
+    - [晓青鱼-早起鱼](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/晓青鱼-早起鱼)
   - **3技术方案文档**
     - [微信接入技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/微信接入技术文档)
     - [数据库迭代记录](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据库迭代记录)
