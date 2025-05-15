@@ -7,6 +7,7 @@
     - [微信接入技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/微信接入技术文档)
     - [手机号登录技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/手机号登录技术文档)
     - [数据库迭代记录](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据库迭代记录)
+    - [登录页技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/登录页技术文档)
   - **4技术迭代记录**
     - [协作指南](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/协作指南)
     - [持续集成配置](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/持续集成配置)
