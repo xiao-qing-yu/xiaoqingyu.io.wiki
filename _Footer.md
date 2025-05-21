@@ -9,7 +9,10 @@
     - [数据库迭代记录](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据库迭代记录)
     - [登录页技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/登录页技术文档)
   - **4技术迭代记录**
+    - [KMM](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/KMM)
+    - [Sample](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/Sample)
     - [Koin依赖注入文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/Koin依赖注入文档)
+    - [iOS闪退排查指南](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/iOS闪退排查指南)
     - [协作指南](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/协作指南)
     - [持续集成配置](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/持续集成配置)
     - [环境配置](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/环境配置)
