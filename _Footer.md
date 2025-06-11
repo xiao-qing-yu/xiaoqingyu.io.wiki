@@ -4,7 +4,6 @@
   - **2其他产品文档**
     - [晓青鱼-早起鱼](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/晓青鱼-早起鱼)
   - **3技术方案文档**
-    - [发布流程](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/发布流程)
     - [微信接入技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/微信接入技术文档)
     - [手机号登录技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/手机号登录技术文档)
     - [数据库迭代记录](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据库迭代记录)
