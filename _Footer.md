@@ -7,6 +7,7 @@
     - [发布流程](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/发布流程)
     - [微信接入技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/微信接入技术文档)
     - [手机号登录技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/手机号登录技术文档)
+    - [数据层跨平台共享技术方案](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据层跨平台共享技术方案)
     - [数据库迭代记录](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/数据库迭代记录)
     - [登录页技术文档](https://github.com/xiao-qing-yu/xiaoqingyu.io/wiki/登录页技术文档)
   - **4技术迭代记录**
