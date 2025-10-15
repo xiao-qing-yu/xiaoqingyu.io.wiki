@@ -62,26 +62,42 @@ subgraph UILayer[UI Layer 界面层]
 
 ## 1.2 视频号当前 Android 架构
 
-```mermaid
-xychart
-    title "What parts of your code were you able to share between platforms?"
-    x-axis [Models, Net, Serial, Util, Storage, Algo, Valid, Sync, State, VM, Navi, Media, UI]
-    y-axis "Share Percentage (%)" 0 --> 100
-    bar [83.8, 82.3, 74.6, 68.8, 68.1, 65.4, 60, 52.3, 41.9, 36.2, 11.9, 10, 3.8]
-```
+> 主要是展开界面层，数据层在实际开发中会涉及到的封装基类、依赖处理方式。例如 UIC、CGI
 
+### 关键类
+
+1. UI（界面）:
+	- 关键类:
+2. ViewModel（状态容器）:
+	- UIComponent: 一个基础的UI组件类，用于管理组件的生命周期（如创建、销毁）和提供统一的组件接口，方便其他特定UI组件（如FinderDescPanelUIC）继承和复用。
+	- 
+3. Data Models（数据模型）:
+	- 关键类:- RVFeed: RecyclerView的Feed数据模型。
+		- BaseFinderFeed: Feed的基础数据模型。
+
+4. Common（通用数据处理）:
+	- 从代码中，没有独立类。可能集成在其他类中。例如，算法和验证可能分散。但可以提一下Log和Util作为工具。
+	- 关键类: 无显著独立类，功能由各业务类实现。
+5. NetworkDataSource（远程数据源）:
+	- 关键类: CgiGetFinderFeedComment（在FinderBaseGridFeedUIContract中提及） - 获取Feed评论的CGI请求。
+6. LocalDataSource（本地数据源）:
+	- 关键类: 无直接类，可能涉及存储，但代码未展示。
+
+
+### 依赖与解耦方式
 
 
 # 2 跨端
 
-## 2.1
-很奇怪，突然画风一转聊到跨端了，先耐下性子再听我说两句。
 
-首先，跨端也就意味着用**一套代码文件**，在某一层抽象层上开发，最终能通过编译、运行时抹平不同平台差异。广义上，C++ 通过工具链编译成 native、Java 通过编译成class以及 JVM 都实现了跨端。
+
+## 2.1 概述跨端
+
+首先，跨端也就意味着用**一套代码文件**，在某一层抽象层上开发，最终能通过编译、运行时抹平不同平台差异。广义上，C++ 通过工具链编译成 native、Java 通过编译成class 运行在 JVM 上都实现了某种程度的跨端。
 
 而在客户端所说的跨端，更多指在iOS / Android 双端复用逻辑，因为两端差异很大，因此目前很难有让双端研发都满意的跨端方案。要么就是有运行时成本，要么就是有语言和工具链成本，要么就是生态不够成熟。
 
-表：展示区别
+表：展示flutter、JS、Kotlin 跨端区别
 
 ```mermaid
 graph TD
@@ -91,7 +107,6 @@ graph TD
 针对双端的跨端，我们有很多可操作的空间，从抽象层面，程序员通过编码让计算机执行指令，而不同的编译工具链、运行时仅仅是针对不同编码中间态的转换。
 
 图：从程序员到计算机的编码、编译、解释流程
-
 ```mermaid
 graph TD
     subgraph Android
@@ -181,19 +196,33 @@ graph TD
 		LocalDataSource --> Storage
 		LocalDataSource --> Media
 ```
-## 2.2 灵魂拷问
 
-- 给一个最直接的理由：
-- 为啥不用 C++：这个问题好回答，因为反过来说，如果 C++万能，那么 Swift 和 Java 就没有意义，更高层的抽象就没了意义。所以，抛开具体的需求（或者说代码层级）讲语言没有太大意义，要具体问题具体分析。
+## 2.2 Kotlin 跨端：Kotlin Multiplatform
+
+[WIP] Kotlin Native 编译器、Kotlin Native 运行时
+
+> **KMP 的优势：**
+相较传统的跨平台框架而言，由于 Kotlin 会将代码编译成目标平台原生代码执行（可以简单理解为将 Kotlin 源码翻译成 java/c++/js 代码），**其最大的优势在于进行 FFI（跨语言调用）时几乎没有性能折损，并且执行性能接近于原生系统。**
+
+> **KMP 的限制：**
+由于早期的 kotlin 是基于 java / android 平台，这些 kotlin 二/三方库在设计时候也不可能考虑过跨平台。考虑到这些情况，kotlin 在编译时使用了 **Target Platform** 概念，即 kotlin 每个类 / 方法 都是有对应平台的，**早期的的 java / android 二三方库只属于 jvm 平台，并且跨平台的生态并不完全成熟**
+
+
+## 2.2 关于跨端的灵魂拷问
+
+- 如果要使用 kotlin Multiplatform，最直接的理由：
+  - kotlin 跨平台对 Android 研发**学习曲线平滑**
+  - kotlin 跨端可依托现有 Android 工程**渐进改造**
+  - 重心在前置编译，**运行时开销低**。
+- 为啥不用 C++：这个问题好回答，因为反过来说，如果 C++万能，那么 Swift 和 Java 就没有意义，更高层的抽象就没了意义。所以，抛开具体的需求（或者说代码层级）讲语言没有太大意义，要结合工程现状、日常开发调试体验、devops 流程分析。
 
 - 为啥不用 Flutter，这个问题比较复杂。
-  从我个人的观察，引入新技术，不论小到类库，大到运行时，最终都是需要落到研发体验上，才能谈意义。
-    - 而为了改善研发体验，增加**代码逻辑复用**，而增加了代码**架构复杂度**
-    - （复杂度不致命，致命的是又无法很好的封装，使得复杂度透明）
-    - 同时还增加了**工具链的复杂度**，最可怕的是更长的编译运行流程带来的黑箱，使得问题排查变得更痛苦
+从我个人的观察，引入新技术，不论小到类库，大到运行时，最终都是需要落到研发体验上，才能谈意义。
+	- 而为了改善研发体验，增加**代码逻辑复用**，而增加了代码**架构复杂度**
+	- （复杂度不致命，致命的是又无法很好的封装，使得复杂度透明）
+	- 同时还增加了**工具链的复杂度**，最可怕的是更长的编译运行流程带来的黑箱，使得问题排查变得更痛苦
 
 - 具体到需求，这个功能怎样决策用什么技术栈，不同选型的边界在哪？
-
 
 # 3 当我们忙着搞需求了，这些还有啥意义？
 
@@ -233,3 +262,5 @@ Android 技术栈中最有价值的部分其实几乎与 Java 分不开，借助
 [ 率先适配 iOS 26 “液态玻璃”，腾讯 Kuikly 正在探索 KMP 的全新可能！｜社区分享](https://mp.weixin.qq.com/s/Y9sDJbkoW8G3aiDduvEnlA)
 
 [Multiplatform journal - JetBarins](https://www.jetbrains.com/help/kotlin-multiplatform-dev/cross-platform-mobile-development.html)
+
+[Kotlin Multiplatform 原理深入分析](https://mp.weixin.qq.com/s/qAL92PwaUwikdJRtUeEH5Q)
